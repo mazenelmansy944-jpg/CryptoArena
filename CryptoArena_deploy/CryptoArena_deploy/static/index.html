@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CryptoArena</title>
+  <meta name="description" content="AI-powered Red Team vs Blue Team cryptographic security platform">
+  <link rel="icon" href="/static/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="/static/css/theme.css">
+  <script>
+    try { const t = localStorage.getItem("ca-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img class="brand-logo" src="/static/img/logo.svg" alt="">
+      <div>
+        <div class="brand-name">Crypto<span>Arena</span></div>
+        <div class="brand-sub">Red vs Blue · AI Security</div>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+    <div class="sidebar-foot">
+      <button class="btn sm ghost" id="themeBtn" title="Toggle light / dark theme"></button>
+      <span id="modelStatus" class="small"></span>
+    </div>
+  </aside>
+  <main class="main">
+    <button class="btn sm menu-btn" id="menuBtn">☰ Menu</button>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="toasts" id="toasts"></div>
+<script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

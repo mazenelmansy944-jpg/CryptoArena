@@ -1,0 +1,108 @@
+/* CryptoArena -- "Arena Ops" theme. Loads after styles.css and overrides it.
+   Fonts are bundled in /static/fonts, so it looks identical offline. */
+@font-face{font-family:"Chakra Petch";font-weight:500;font-display:swap;src:url(../fonts/chakra-petch-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:600;font-display:swap;src:url(../fonts/chakra-petch-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:700;font-display:swap;src:url(../fonts/chakra-petch-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(../fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:600;font-display:swap;src:url(../fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2")}
+
+:root{
+  --bg:#060a13;--bg-2:#090f1c;--panel:#0d1424;--panel-solid:#0d1424;--panel-2:#142038;
+  --line:rgba(130,170,255,.14);--line-2:rgba(130,170,255,.30);--grid:rgba(130,170,255,.045);
+  --text:#eaf0ff;--muted:#9eacc9;--faint:#6f7e9f;
+  --blue:#2d7dff;--blue-2:#72aaff;--red:#ff3b50;--red-2:#ff7c8b;
+  --green:#22d27a;--green-2:#6ce9a8;--amber:#ffb224;--violet:#a584ff;--cyan:#27d3e8;
+  --code-bg:#050810;--radius:2px;--radius-sm:2px;--shadow:none;
+  --font:"Inter","Segoe UI",system-ui,sans-serif;
+  --serif:"Chakra Petch","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,monospace;
+}
+:root[data-theme="light"]{
+  --bg:#edf1f9;--bg-2:#e2e9f6;--panel:#fff;--panel-solid:#fff;--panel-2:#f0f4fc;
+  --line:rgba(20,45,100,.14);--line-2:rgba(20,45,100,.30);--grid:rgba(20,45,100,.05);
+  --text:#0a1330;--muted:#41507a;--faint:#68769c;
+  --blue:#1c63e6;--blue-2:#1c63e6;--red:#e11d3a;--red-2:#c3112c;
+  --green:#0b9a55;--green-2:#0b9a55;--amber:#a86300;--violet:#6a46d9;--cyan:#0a879d;--code-bg:#e5ecf9;
+}
+body{background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;background-attachment:fixed;font-family:var(--font)}
+::selection{background:var(--blue);color:#fff}
+#view{animation:rise .35s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* sidebar */
+.sidebar{background:var(--bg-2);border-right:1px solid var(--line-2)}
+.brand-name{font-size:21px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.brand-name span{color:var(--red-2)}
+.brand-sub{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:9.5px}
+.nav-group{font-family:var(--mono);text-transform:uppercase;letter-spacing:.16em;font-size:10px;color:var(--faint)}
+.nav-item{font-weight:500;border-radius:0;border-left:3px solid transparent;transition:background .12s,color .12s}
+.nav-item:hover{background:var(--panel-2)}
+.nav-item.active{background:var(--panel-2);border-left-color:var(--blue);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.nav-item.red.active{border-left-color:var(--red)}
+
+/* headings */
+h1,h2,h3,.page-head h1{font-family:var(--serif)}
+.page-head h1{font-size:clamp(28px,3.2vw,42px);font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
+.card-head h2,.card h3{font-weight:600;letter-spacing:.03em;text-transform:uppercase;font-size:15px}
+.eyebrow{font-family:var(--mono);font-weight:600;text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--blue-2)}
+.eyebrow.red{color:var(--red-2)}
+
+/* cards: blue corner top-left, red corner bottom-right (Blue vs Red) */
+.card{position:relative;background:var(--panel);border:1px solid var(--line-2);border-radius:0;backdrop-filter:none}
+.card::before,.card::after{content:"";position:absolute;width:16px;height:16px;pointer-events:none}
+.card::before{top:-1px;left:-1px;border-top:2px solid var(--blue);border-left:2px solid var(--blue)}
+.card::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--red);border-right:2px solid var(--red)}
+.feature{transition:transform .15s,border-color .15s}
+.feature:hover{transform:translateY(-3px);border-color:var(--blue-2)}
+.icon-badge{border-radius:0;font-family:var(--serif)}
+
+/* hero: hard blue | red split */
+.hero{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line-2);border-top:1px solid var(--line-2);border-radius:0;padding:44px 40px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(104deg,rgba(45,125,255,.20) 0 56%,rgba(255,59,80,.20) 56% 100%);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);pointer-events:none}
+.hero::after{content:"";position:absolute;top:0;bottom:0;left:56%;width:3px;background:var(--text);opacity:.85;transform:skewX(-14deg)}
+.hero>*:not(.hero-art){position:relative;z-index:1}
+.hero-art{z-index:1}
+.hero h1{font-size:clamp(34px,5vw,64px);line-height:1.02;font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+.hero h1 .b{color:var(--blue-2)}.hero h1 .r{color:var(--red-2)}
+.ticker{display:flex;flex-wrap:wrap;width:max-content;max-width:100%;margin-top:30px;border:1px solid var(--line-2);background:var(--bg-2)}
+.ticker span{padding:9px 16px;font:600 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-right:1px solid var(--line-2)}
+.ticker span:last-child{border-right:0}
+.ticker b{font-family:var(--serif);font-size:16px;color:var(--text);margin-right:7px}
+
+/* stats */
+.stat{border-top:3px solid var(--blue)}
+.grid .stat:nth-child(even){border-top-color:var(--red)}
+.stat .v{font-family:var(--serif);font-size:46px;font-weight:700}
+.stat .l{font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--muted)}
+
+/* controls */
+.btn{font-family:var(--serif);font-weight:600;letter-spacing:.07em;text-transform:uppercase;font-size:13px;border-radius:0;transition:filter .12s,transform .12s,border-color .12s}
+.btn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--blue-2)}
+.btn.primary,.btn.danger,.btn.success{clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));box-shadow:none}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.danger{background:var(--red);border-color:var(--red);color:#fff}
+.btn.success{background:var(--green);border-color:var(--green);color:#03150b}
+.seg,.seg button,.tabs button{border-radius:0}
+.seg button,.tabs button{font-family:var(--serif);text-transform:uppercase;letter-spacing:.06em;font-size:12.5px}
+.seg button.on,.tabs button.on,.tabs button.active{background:var(--blue);color:#fff}
+.seg.red button.on{background:var(--red)}
+input,select,textarea{background:var(--code-bg);border:1px solid var(--line-2);border-radius:0;font-family:var(--mono);color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.badge{border-radius:0;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:10.5px}
+.flow .step{border-radius:0;font-family:var(--serif);letter-spacing:.03em}
+
+/* arena */
+.arena-blue,.arena-red{background:var(--panel);border:1px solid var(--line-2);border-radius:0}
+.arena-blue{border-top:4px solid var(--blue)}.arena-red{border-top:4px solid var(--red)}
+.arena-vs{font-family:var(--serif);font-weight:700}
+.vs-badge::after{background:var(--red);color:#fff;font-style:normal;font-family:var(--serif);font-weight:700}
+.arena-outcome{font-family:var(--serif);font-weight:700;letter-spacing:.09em;text-transform:uppercase;border-radius:0}
+.terminal,.arena-console{background:var(--code-bg);border:1px solid var(--line-2);border-left:3px solid var(--green);border-radius:0;font-family:var(--mono)}
+.arena-side-name{font-family:var(--serif);letter-spacing:.08em;text-transform:uppercase}
+
+/* scrollbars */
+*{scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
